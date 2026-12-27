@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Génie en Herbe — Compétition Interclasse</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header class="header">
+        <div class="header-inner">
+            <div class="logo">
+                <span class="logo-icon">🏆</span>
+                <div>
+                    <h1>Génie en Herbe</h1>
+                    <p>Compétition Interclasse · Édition 2026</p>
+                </div>
+            </div>
+        </div>
+        <nav class="nav" id="main-nav">
+            <button data-view="home" class="nav-btn active">Accueil</button>
+            <button data-view="standings" class="nav-btn">Classement</button>
+            <button data-view="matches" class="nav-btn">Matchs</button>
+            <button data-view="classes" class="nav-btn">Classes</button>
+            <button data-view="players" class="nav-btn">Joueurs</button>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section id="view-home" class="view">
+            <div class="hero">
+                <h2>Bienvenue dans l'arène du savoir</h2>
+                <p>Suivez la compétition interclasse de Génie en Herbe en direct.</p>
+            </div>
+            <div class="grid-2">
+                <div class="card">
+                    <h3>🏅 Top 8 — Phase de Ligue</h3>
+                    <div id="home-standings"></div>
+                </div>
+                <div class="card">
+                    <h3>⚡ Prochains Matchs</h3>
+                    <div id="home-upcoming"></div>
+                </div>
+            </div>
+            <div class="card">
+                <h3>🎯 Derniers Résultats</h3>
+                <div id="home-results"></div>
+            </div>
+        </section>
+
+        <section id="view-standings" class="view hidden">
+            <h2>📊 Classement de la Phase de Ligue</h2>
+            <div class="card">
+                <div class="table-wrap">
+                    <table id="standings-table">
+                        <thead><tr>
+                            <th>#</th><th>Classe</th><th>MJ</th><th>V</th><th>N</th><th>D</th>
+                            <th>PP</th><th>PC</th><th>Diff</th><th>Pts</th>
+                        </tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+                <p class="hint">Les 8 premiers se qualifient pour les quarts de finale.</p>
+            </div>
+        </section>
+
+        <section id="view-matches" class="view hidden">
+            <h2>📅 Matchs</h2>
+            <div class="tabs">
+                <button class="tab-btn active" data-tab="upcoming">À venir</button>
+                <button class="tab-btn" data-tab="past">Résultats</button>
+            </div>
+            <div id="matches-upcoming" class="matches-list"></div>
+            <div id="matches-past" class="matches-list hidden"></div>
+        </section>
+
+        <section id="view-classes" class="view hidden">
+            <h2>🎓 Classes</h2>
+            <div id="classes-grid" class="classes-grid"></div>
+        </section>
+
+        <section id="view-players" class="view hidden">
+            <h2>⭐ Classement des Marqueurs</h2>
+            <div class="card">
+                <input type="search" id="player-search" placeholder="Rechercher un joueur ou une classe..." class="search-input">
+                <div class="table-wrap">
+                    <table id="players-table">
+                        <thead><tr>
+                            <th>#</th><th>Joueur</th><th>Classe</th><th>Points</th><th>MVP</th>
+                        </tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <section id="view-match" class="view hidden">
+            <button class="back-btn" onclick="showView('matches')">← Retour aux matchs</button>
+            <div id="match-detail"></div>
+        </section>
+
+        <section id="view-class" class="view hidden">
+            <button class="back-btn" onclick="showView('classes')">← Retour aux classes</button>
+            <div id="class-detail"></div>
+        </section>
+
+        <section id="view-player" class="view hidden">
+            <button class="back-btn" onclick="showView('players')">← Retour aux joueurs</button>
+            <div id="player-detail"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>© 2026 · Génie en Herbe Interclasse · Fait avec ❤️</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

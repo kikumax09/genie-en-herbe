@@ -1,134 +1,724 @@
+@import url(' https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;0,9..144,800;1,9..144,500&family=IBM+Plex+Mono:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap' );
+
+:racine {
+--article : #f4efe6 ;
+--carte-papier: #fffdf8;
+--encre : #1c1b18 ;
+--encre atténuée : #5c574f ;
+--règle : #d8ceb8 ;
+--règle-sombre : #1c1b18 ;
+--tableau : #1e2d26 ;
+--board-light: #2a3f35;
+--cramoisi : #9e2a2b ;
+--ocre : #c98a1c ;
+--green-win: #1f6f50;
+--shadow-hard: 3px 3px 0 #d9cfb8;
+}
+
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { font-family: 'Inter', sans-serif; background: #f0f2f5; color: #1a1a1a; }
 
-.header { background: #0e1e3a; color: white; position: sticky; top: 0; z-index: 100; }
-.header-inner { max-width: 1200px; margin: 0 auto; padding: 1rem 1.5rem; }
-.logo { display: flex; align-items: center; gap: 0.75rem; }
-.logo-icon { font-size: 2rem; }
-.logo h1 { font-size: 1.4rem; font-weight: 800; }
-.logo p { font-size: 0.85rem; opacity: 0.7; }
+corps {
+police de caractères : « IBM Plex Sans », sans-serif ;
+couleur de fond : var(--papier);
+image de fond :
+gradient linéaire répétitif(
+jusqu'en bas,
+transparent 0px,
+transparent 31px,
+rgba(28, 27, 24, 0.035) 31px,
+rgba(28, 27, 24, 0.035) 32px
+);
+couleur : var(--encre);
+hauteur de ligne : 1,45 ;
+}
 
-.nav { display: flex; gap: 0.25rem; max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; overflow-x: auto; }
-.nav-btn { background: transparent; border: none; color: #a8b8d0; padding: 0.75rem 1rem; cursor: pointer; font-size: 0.9rem; font-weight: 600; border-bottom: 3px solid transparent; transition: all 0.2s; white-space: nowrap; font-family: inherit; }
-.nav-btn:hover { color: white; }
-.nav-btn.active { color: white; border-bottom-color: #4a9eff; }
+/* ==================== EN-TÊTE / MASTHEAD ===================== */
+.header {
+arrière-plan : var(--board);
+couleur : #f4efe6 ;
+position : collante ;
+haut : 0 ;
+z-index : 100 ;
+border-bottom : 3px solid var(--ochre);
+box-shadow: 0 4px 0 rgba(28, 27, 24, 0.18);
+}
 
-.main { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
-.view { animation: fadeIn 0.3s; }
+.header-inner {
+largeur maximale : 1120 px ;
+marge : 0 automatique ;
+marge intérieure : 1,1 rem 1,5 rem 0,8 rem ;
+bordure inférieure : 1px pointillé rgba(244, 239, 230, 0,25);
+}
+
+.logo {
+affichage : flexible ;
+aligner les éléments : centrer ;
+écart : 0,9rem ;
+}
+
+.logo-icône {
+taille de police : 1,9 rem ;
+arrière-plan : var(--ocre);
+couleur : var(--board);
+largeur : 46 px ;
+hauteur : 46px ;
+affichage : flexible en ligne ;
+aligner les éléments : centrer ;
+justifier-contenu : centre ;
+bordure-radius: 4px;
+bordure : 2px solide #f4efe6 ;
+transformer : rotation(-3deg);
+rétrécissement flexible : 0 ;
+}
+
+.logo h1 {
+police-family: 'Frances', serif;
+taille de police : 1,65 rem ;
+police-weight: 800;
+espacement des lettres : -0,02em ;
+hauteur de ligne : 1,1 ;
+couleur : #fffdf8 ;
+}
+
+.logo p {
+police-family: 'IBM Plex Mono', monospace;
+taille de police : 0,76rem ;
+text-transform: uppercase;
+espacement des lettres : 0,09 em ;
+couleur : #c9c0ae ;
+marge supérieure : 0,15rem ;
+}
+
+.nav {
+affichage : flexible ;
+écart : 0,35rem ;
+largeur maximale : 1120 px ;
+marge : 0 automatique ;
+marge intérieure : 0,45rem 1,5rem 0,55rem ;
+débordement-x : automatique ;
+}
+
+.nav-btn {
+arrière-plan : transparent ;
+bordure : 1px solide transparent ;
+couleur : #bfb5a2 ;
+marge intérieure : 0,45 rem 0,85 rem ;
+curseur : pointeur ;
+police-family: 'IBM Plex Mono', monospace;
+taille de police : 0,8rem ;
+police-weight: 600;
+text-transform: uppercase;
+espacement des lettres : 0,06 em ;
+bordure-radius: 3px;
+transition : 0,15 s d'accélération ;
+espace blanc : nowrap ;
+}
+
+.nav-btn:hover {
+couleur : #fffdf8 ;
+couleur de bordure : rgba(244, 239, 230, 0,3) ;
+}
+
+.nav-btn.active {
+arrière-plan : #f4efe6 ;
+couleur : var(--board);
+couleur de bordure : #f4efe6 ;
+police-weight: 700;
+}
+
+/* ==================== PRINCIPE DE MISE EN PAGE ==================== */
+.principal {
+largeur maximale : 1120 px ;
+marge : 0 automatique ;
+marge intérieure : 2rem 1,5rem ;
+}
+
+.view { animation: fadeIn 0.25s ease-out; }
 .view.hidden { display: none; }
-@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-h2 { font-size: 1.5rem; margin-bottom: 1rem; color: #0e1e3a; }
+@keyframes fadeIn {
+de { opacité: 0; transformation: translateY(4px); }
+à { opacité : 1 ; transformation : aucune ; }
+}
 
-.card { background: white; border-radius: 12px; padding: 1.25rem; margin-bottom: 1.25rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-.card h3 { font-size: 1.05rem; margin-bottom: 1rem; color: #0e1e3a; }
+h2 {
+police-family: 'Frances', serif;
+taille de police : 1,75 rem ;
+police-weight: 800;
+marge inférieure : 1,2 rem ;
+couleur : var(--encre);
+marge inférieure : 0,5rem ;
+bordure inférieure : 2px solide var(--ink);
+affichage : flexible ;
+aligner les éléments : centrer ;
+écart : 0,5rem ;
+}
 
-.hero { background: linear-gradient(135deg, #0e1e3a, #1e4a8a); color: white; padding: 2rem; border-radius: 12px; margin-bottom: 1.25rem; text-align: center; }
-.hero h2 { color: white; }
-.hero p { opacity: 0.85; }
+/* ==================== CARTES PAPIER ==================== */
+.carte {
+arrière-plan : var(--carte-papier);
+bordure : 1,5px solide var(--ink);
+bordure-radius: 4px;
+marge intérieure : 1,3 rem ;
+marge inférieure : 1,4 rem ;
+box-shadow: var(--shadow-hard);
+}
 
-.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-@media(max-width: 800px) { .grid-2 { grid-template-columns: 1fr; } }
+.carte h3 {
+police-family: 'Frances', serif;
+taille de police : 1,15 rem ;
+police-weight: 800;
+marge inférieure : 1rem ;
+marge inférieure : 0,4rem ;
+bordure inférieure : 1px pointillé var(--rule);
+couleur : var(--encre);
+}
 
-.table-wrap { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
-th { background: #f5f7fa; text-align: left; padding: 0.75rem; font-weight: 600; color: #5a6b85; font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.5px; }
-td { padding: 0.75rem; border-top: 1px solid #eef1f5; }
-tr.qualified td:first-child { border-left: 3px solid #4a9eff; }
-tr:hover { background: #f9fafc; }
-.pos-badge { display: inline-block; width: 24px; height: 24px; border-radius: 6px; text-align: center; line-height: 24px; font-weight: 700; font-size: 0.8rem; }
-.pos-badge.qual { background: #4a9eff; color: white; }
-.pos-badge.noqual { background: #eef1f5; color: #5a6b85; }
-.team-link { color: #0e1e3a; font-weight: 600; text-decoration: none; cursor: pointer; }
-.team-link:hover { color: #4a9eff; }
-.hint { color: #5a6b85; font-size: 0.85rem; margin-top: 0.75rem; }
+/* ==================== HERO / UNE DE JOURNAL ===================== */
+.héros {
+arrière-plan : var(--board-light);
+couleur : #f4efe6 ;
+marge intérieure : 2,2 rem 1,8 rem ;
+bordure-radius: 4px;
+bordure : 2px solide var(--ink);
+bordure gauche : 8px solide var(--ocre);
+marge inférieure : 1,6 rem ;
+ombre portée : 4px 4px 0 var(--ink);
+text-align: left;
+position : relative ;
+}
 
-.tabs { display: flex; gap: 0.5rem; margin-bottom: 1rem; }
-.tab-btn { background: white; border: 1px solid #e0e6ee; padding: 0.6rem 1.2rem; border-radius: 8px; cursor: pointer; font-weight: 600; color: #5a6b85; font-family: inherit; }
-.tab-btn.active { background: #0e1e3a; color: white; border-color: #0e1e3a; }
+.hero h2 {
+police-family: 'Frances', serif;
+couleur : #fffdf8 ;
+bordure inférieure : aucune ;
+marge inférieure : 0 ;
+marge inférieure : 0,4rem ;
+taille de police : 2rem ;
+}
 
-.matches-list { display: flex; flex-direction: column; gap: 0.75rem; }
-.match-row { background: white; border-radius: 10px; padding: 1rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 1px 4px rgba(0,0,0,0.05); }
-.match-row:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
-.match-teams { display: flex; flex-direction: column; gap: 0.4rem; flex: 1; }
-.match-team { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
-.match-team span { font-weight: 600; }
-.match-team .score { font-weight: 800; font-size: 1.1rem; color: #0e1e3a; }
-.match-team.winner span { color: #0e1e3a; }
-.match-team.loser span { color: #8a95a8; }
-.match-info { text-align: right; font-size: 0.8rem; color: #5a6b85; min-width: 120px; }
-.match-info .mvp { color: #d4a017; font-weight: 600; margin-top: 0.4rem; font-size: 0.75rem; }
-.badge-finished { background: #eef1f5; color: #5a6b85; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: 700; display: inline-block; margin-top: 0.3rem; }
-.badge-upcoming { background: #4a9eff; color: white; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: 700; display: inline-block; margin-top: 0.3rem; }
+.héros p {
+taille de police : 1rem ;
+couleur : #d7ceb9 ;
+largeur maximale : 62 ch ;
+style de police : italique ;
+}
 
-.classes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
-.class-card { background: white; border-radius: 10px; padding: 1.25rem; cursor: pointer; transition: all 0.2s; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-.class-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0,0,0,0.1); }
-.class-card h4 { color: #0e1e3a; margin-bottom: 0.5rem; font-size: 1.1rem; }
-.class-pos { color: #4a9eff; font-weight: 700; font-size: 0.85rem; margin-bottom: 0.75rem; }
-.class-stats { display: flex; gap: 1rem; font-size: 0.8rem; color: #5a6b85; }
+.grid-2 {
+affichage : grille ;
+grille-template-columns: 1fr 1fr;
+écart : 1,4 rem ;
+}
 
-.search-input { width: 100%; padding: 0.75rem; border: 1px solid #e0e6ee; border-radius: 8px; margin-bottom: 1rem; font-family: inherit; font-size: 0.9rem; }
-.search-input:focus { outline: none; border-color: #4a9eff; }
+@media (max-width: 800px) {
+.grid-2 { grid-template-columns: 1fr; }
+}
 
-.back-btn { background: white; border: 1px solid #e0e6ee; padding: 0.5rem 1rem; border-radius: 8px; cursor: pointer; margin-bottom: 1rem; font-weight: 600; color: #5a6b85; font-family: inherit; }
-.back-btn:hover { background: #f5f7fa; }
+/* ==================== TABLEAUX / REGISTRE ==================== */
+.table-wrap {
+débordement-x : automatique ;
+}
 
-.match-detail-header { background: linear-gradient(135deg, #0e1e3a, #1e4a8a); color: white; padding: 2rem; border-radius: 12px; text-align: center; margin-bottom: 1.25rem; }
-.match-detail-header h2 { color: white; margin-bottom: 0.5rem; }
-.match-score-big { font-size: 2.5rem; font-weight: 800; margin: 1rem 0; }
-.match-score-big span { color: #4a9eff; }
-.match-date { opacity: 0.8; font-size: 0.9rem; }
+tableau {
+largeur : 100 % ;
+effondrement des frontières : effondrement ;
+taille de police : 0,9rem ;
+}
 
-.mvp-card { background: linear-gradient(135deg, #fff8e1, #ffe9a8); border-radius: 10px; padding: 1.5rem; text-align: center; }
-.mvp-card .mvp-icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
-.mvp-card h4 { color: #8a6d00; margin-bottom: 0.25rem; font-size: 1.1rem; }
-.mvp-card p { color: #5a6b85; font-size: 0.9rem; }
-.mvp-card .mvp-link { color: #0e1e3a; font-weight: 700; cursor: pointer; text-decoration: underline; }
+ème {
+arrière-plan : #ece5d5 ;
+text-align: left;
+marge intérieure : 0,65rem 0,75rem ;
+police-family: 'IBM Plex Mono', monospace;
+police-weight: 700;
+couleur : var(--encre);
+taille de police : 0,72rem ;
+text-transform: uppercase;
+espacement des lettres : 0,06 em ;
+bordure supérieure : 1,5px solide var(--ink);
+bordure inférieure : 1,5px solide var(--ink);
+}
 
-.player-detail-header { background: linear-gradient(135deg, #0e1e3a, #1e4a8a); color: white; padding: 2rem; border-radius: 12px; text-align: center; margin-bottom: 1.25rem; }
-.player-detail-header h2 { color: white; }
-.player-avatar { width: 80px; height: 80px; border-radius: 50%; background: #4a9eff; color: white; display: inline-flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 800; margin-bottom: 1rem; }
+td {
+marge intérieure : 0,7 rem 0,75 rem ;
+bordure inférieure : 1px solide var(--rule);
+font-variant-numeric: tabular-nums;
+}
 
-.stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 1rem; margin-bottom: 1.25rem; }
-.stat-box { background: white; border-radius: 10px; padding: 1.25rem; text-align: center; box-shadow: 0 2px 8px rgba(0,0,0,0.06); }
-.stat-box .stat-value { font-size: 1.8rem; font-weight: 800; color: #0e1e3a; }
-.stat-box .stat-label { font-size: 0.75rem; color: #5a6b85; margin-top: 0.25rem; text-transform: uppercase; letter-spacing: 0.5px; }
+tr.qualifié td:premier-enfant {
+bordure gauche : 4px solide var(--cramson);
+}
 
-.footer { text-align: center; padding: 2rem; color: #8a95a8; font-size: 0.85rem; }
-/* Badges & notes de match */
+tr:survol {
+arrière-plan : #f8f3e8 ;
+}
+
+.pos-badge {
+affichage : flexible en ligne ;
+aligner les éléments : centrer ;
+justifier-contenu : centre ;
+largeur : 26 px ;
+hauteur : 26px ;
+bordure-radius: 3px;
+police-family: 'IBM Plex Mono', monospace;
+police-weight: 700;
+taille de police : 0,8rem ;
+bordure : 1,5px solide var(--ink);
+}
+
+.pos-badge.qual {
+arrière-plan : var(--cramoisi);
+couleur : #fffdf8 ;
+couleur de bordure : var(--encre);
+}
+
+.pos-badge.noqual {
+arrière-plan : #eae2d0 ;
+couleur : var(--encre-muted);
+couleur de bordure : var(--rule);
+}
+
+.team-link {
+couleur : var(--encre);
+police-weight: 700;
+text-decoration: aucune;
+curseur : pointeur ;
+bordure inférieure : 1px pointillé var(--ink-muted);
+}
+
+.team-link:hover {
+couleur : var(--cramoisi);
+border-bottom-color: var(--crimson);
+}
+
+.indice {
+couleur : var(--encre-muted);
+taille de police : 0,84rem ;
+marge supérieure : 0,8rem ;
+style de police : italique ;
+}
+
+/* ====================ONGLETS ==================== */
+.onglets {
+affichage : flexible ;
+écart : 0,5rem ;
+marge inférieure : 1,2 rem ;
+}
+
+.tab-btn {
+arrière-plan : var(--carte-papier);
+bordure : 1,5px solide var(--ink);
+marge intérieure : 0,55 rem 1,1 rem ;
+bordure-radius: 3px;
+curseur : pointeur ;
+police-family: 'IBM Plex Mono', monospace;
+taille de police : 0,82rem ;
+police-weight: 700;
+text-transform: uppercase;
+couleur : var(--encre);
+ombre portée : 2px 2px 0 var(--ink);
+transition: transform 0.1s, box-shadow 0.1s;
+}
+
+.tab-btn:active {
+transform: translate(2px, 2px);
+ombre portée : aucune ;
+}
+
+.tab-btn.active {
+arrière-plan : var(--encre);
+couleur : #fffdf8 ;
+ombre portée : 2px 2px 0 var(--cramson);
+}
+
+/* ==================== LISTE DES MATCHS ==================== */
+.matches-list {
+affichage : flexible ;
+direction flexible : colonne ;
+écart : 0,85rem ;
+}
+
+.match-row {
+arrière-plan : var(--carte-papier);
+bordure : 1,5px solide var(--ink);
+bordure-radius: 4px;
+marge intérieure : 1rem 1,15rem ;
+affichage : flexible ;
+aligner les éléments : centrer ;
+justificatif-contenu : espace-entre ;
+écart : 1rem ;
+curseur : pointeur ;
+transition: transform 0.12s ease, box-shadow 0.12s ease;
+box-shadow: 3px 3px 0 var(--rule);
+}
+
+.match-row:hover {
+transform: translate(-2px, -2px);
+ombre portée : 5px 5px 0 var(--ink);
+}
+
+.match-teams {
+affichage : flexible ;
+direction flexible : colonne ;
+écart : 0,45rem ;
+flex : 1 ;
+}
+
+.match-team {
+affichage : flexible ;
+justificatif-contenu : espace-entre ;
+aligner les éléments : centrer ;
+écart : 1rem ;
+marge inférieure : 0,25rem ;
+bordure inférieure : 1px pointillé var(--rule);
+}
+
+.match-team:last-child {
+bordure inférieure : aucune ;
+marge inférieure : 0 ;
+}
+
+.match-team span {
+police-weight: 600;
+taille de police : 0,96rem ;
+}
+
+.match-team .score {
+police-family: 'IBM Plex Mono', monospace;
+police-weight: 700;
+taille de police : 1,15 rem ;
+arrière-plan : #efe7d6 ;
+marge intérieure : 0,1rem 0,55rem ;
+bordure-radius: 3px;
+bordure : 1px solide var(--ink);
+couleur : var(--encre);
+}
+
+.match-team.winner span {
+couleur : var(--encre);
+police-weight: 700;
+}
+
+.match-team.winner .score {
+arrière-plan : var(--encre);
+couleur : #fffdf8 ;
+}
+
+.match-team.loser span {
+couleur : #8c8579 ;
+}
+
+.match-info {
+text-align: right;
+police-family: 'IBM Plex Mono', monospace;
+taille de police : 0,74rem ;
+couleur : var(--encre-muted);
+largeur minimale : 130 px ;
+bordure gauche : 1px pointillé var(--rule);
+marge intérieure gauche : 0,9rem ;
+}
+
+.match-info .mvp {
+couleur : #8a5a00 ;
+police-weight: 700;
+marge supérieure : 0,4rem ;
+taille de police : 0,72rem ;
+}
+
+/* ==================== TAMPONS / BADGES ==================== */
+.badge-fini,
+.badge-à-venir,
+.compatible avec les badges,
+.badge-forfeit {
+police-family: 'IBM Plex Mono', monospace;
+marge intérieure : 0,15rem 0,5rem ;
+bordure-radius: 2px;
+taille de police : 0,67rem ;
+police-weight: 700;
+text-transform: uppercase;
+espacement des lettres : 0,05 em ;
+affichage : bloc en ligne ;
+marge supérieure : 0,35rem ;
+bordure : 1,5 px solide couleur actuelle ;
+}
+
+.badge-finished {
+couleur : var(--encre-muted);
+arrière-plan : #efe8d8 ;
+transformer : rotation(-1deg);
+}
+
+.badge-à-venir {
+couleur : var(--green-win);
+arrière-plan : #e5f2eb ;
+transformer : rotation(1deg);
+}
+
 .badge-friendly {
-    background: #fef3c7;
-    color: #b45309;
-    padding: 0.2rem 0.5rem;
-    border-radius: 4px;
-    font-size: 0.7rem;
-    font-weight: 700;
-    display: inline-block;
-    margin-top: 0.3rem;
+couleur : #8a5a00 ;
+arrière-plan : #fbf0d2 ;
+transform: rotate(-1.5deg);
 }
 
 .badge-forfeit {
-    background: #fee2e2;
-    color: #b91c1c;
-    padding: 0.2rem 0.5rem;
-    border-radius: 4px;
-    font-size: 0.7rem;
-    font-weight: 700;
-    display: inline-block;
-    margin-top: 0.3rem;
+couleur : var(--cramoisi);
+arrière-plan : #f9e6e6 ;
+transform: rotate(1.5deg);
+}
+
+/* ==================== GRILLE DES CLASSES ==================== */
+.classes-grid {
+affichage : grille ;
+grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+écart : 1,1 rem ;
+}
+
+.class-card {
+arrière-plan : var(--carte-papier);
+bordure : 1,5px solide var(--ink);
+bordure-radius: 4px;
+marge intérieure : 1,15 rem ;
+curseur : pointeur ;
+transition: transformation 0,12s, box-shadow 0,12s;
+box-shadow: 3px 3px 0 var(--rule);
+}
+
+.class-card:hover {
+transform: translate(-2px, -2px);
+ombre portée : 5px 5px 0 var(--ink);
+}
+
+.class-card h4 {
+police-family: 'Frances', serif;
+couleur : var(--encre);
+marge inférieure : 0,4rem ;
+taille de police : 1,08 rem ;
+hauteur de ligne : 1,25 ;
+}
+
+.class-pos {
+police-family: 'IBM Plex Mono', monospace;
+couleur : var(--cramoisi);
+police-weight: 700;
+taille de police : 0,8rem ;
+marge inférieure : 0,75rem ;
+marge inférieure : 0,4rem ;
+bordure inférieure : 1px pointillé var(--rule);
+}
+
+.class-stats {
+affichage : flexible ;
+écart : 0,8rem ;
+police-family: 'IBM Plex Mono', monospace;
+taille de police : 0,78rem ;
+couleur : var(--encre-muted);
+}
+
+/* ==================== RECHERCHES & BOUTONS ==================== */
+.search-input {
+largeur : 100 % ;
+marge intérieure : 0,75 rem 0,9 rem ;
+bordure : 1,5px solide var(--ink);
+bordure-radius: 3px;
+marge inférieure : 1rem ;
+police-family: 'IBM Plex Mono', monospace;
+taille de police : 0,86rem ;
+arrière-plan : #faf6ee ;
+couleur : var(--encre);
+}
+
+.search-input:focus {
+contour : aucun ;
+arrière-plan : #fffdf8 ;
+ombre portée : 3px 3px 0 var(--ocre);
+}
+
+.back-btn {
+arrière-plan : var(--carte-papier);
+bordure : 1,5px solide var(--ink);
+marge intérieure : 0,5 rem 0,95 rem ;
+bordure-radius: 3px;
+curseur : pointeur ;
+marge inférieure : 1,1rem ;
+police-family: 'IBM Plex Mono', monospace;
+taille de police : 0,8rem ;
+police-weight: 700;
+couleur : var(--encre);
+ombre portée : 2px 2px 0 var(--ink);
+}
+
+.back-btn:hover {
+arrière-plan : var(--encre);
+couleur : #fffdf8 ;
+}
+
+/* ==================== EN-TÊTE DÉTAIL MATCH / JOUEUR ==================== */
+.match-detail-header {
+arrière-plan : var(--board);
+couleur : #f4efe6 ;
+marge intérieure : 1,8 rem 1,5 rem ;
+bordure-radius: 4px;
+bordure : 2px solide var(--ink);
+border-bottom : 5px solid var(--ochre);
+text-align: centre;
+marge inférieure : 1,4 rem ;
+ombre portée : 4px 4px 0 var(--ink);
+}
+
+.match-detail-header h2 {
+police-family: 'Frances', serif;
+couleur : #fffdf8 ;
+justifier-contenu : centre ;
+bordure inférieure : aucune ;
+marge inférieure : 0 ;
+marge inférieure : 0,4rem ;
+}
+
+.match-score-big {
+police-family: 'IBM Plex Mono', monospace;
+taille de police : 2rem ;
+police-weight: 700;
+marge : 1rem 0 ;
+hauteur de ligne : 1,3 ;
+couleur : #fffdf8 ;
+}
+
+.match-score-big span {
+couleur : var(--ocre);
+arrière-plan : rgba(0, 0, 0, 0,35);
+marge intérieure : 0,15rem 0,65rem ;
+bordure-radius: 3px;
+bordure : 1px solide rgba(244, 239, 230, 0,3);
+}
+
+.match-date {
+police-family: 'IBM Plex Mono', monospace;
+taille de police : 0,8rem ;
+text-transform: uppercase;
+espacement des lettres : 0,07 em ;
+opacité : 0,85 ;
 }
 
 .match-note {
-    background: rgba(255, 255, 255, 0.15);
-    border-left: 3px solid #4a9eff;
-    padding: 0.65rem 0.9rem;
-    font-size: 0.85rem;
-    margin-top: 1rem;
-    border-radius: 6px;
-    text-align: left;
-    display: inline-block;
+arrière-plan : rgba(255, 253, 248, 0.1);
+bordure gauche : 3px solide var(--ocre);
+marge intérieure : 0,65rem 0,95rem ;
+taille de police : 0,86rem ;
+marge supérieure : 1rem ;
+bordure-radius: 2px;
+text-align: left;
+affichage : bloc en ligne ;
 }
-.badge-friendly { background: #fef3c7; color: #b45309; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: 700; display: inline-block; margin-top: 0.3rem; }
-.badge-forfeit { background: #fee2e2; color: #b91c1c; padding: 0.2rem 0.5rem; border-radius: 4px; font-size: 0.7rem; font-weight: 700; display: inline-block; margin-top: 0.3rem; }
-.match-note { background: rgba(255,255,255,0.15); border-left: 3px solid #4a9eff; padding: 0.65rem 0.9rem; font-size: 0.85rem; margin-top: 1rem; border-radius: 6px; text-align: left; display: inline-block; }
+
+/* ==================== CARTE MVP ==================== */
+.mvp-card {
+arrière-plan : #fdf4dc ;
+bordure : var en pointillés de 1,5 px (--ochre );
+bordure-radius: 4px;
+marge intérieure : 1,5 rem ;
+text-align: centre;
+}
+
+.mvp-card .mvp-icon {
+taille de police : 2,2 rem ;
+marge inférieure : 0,4rem ;
+}
+
+.mvp-card h4 {
+police-family: 'Frances', serif;
+couleur : #6e4500 ;
+marge inférieure : 0,25rem ;
+taille de police : 1,2 rem ;
+}
+
+.mvp-card p {
+couleur : var(--encre-muted);
+taille de police : 0,88rem ;
+}
+
+.mvp-card .mvp-link {
+couleur : var(--cramoisi);
+police-weight: 700;
+curseur : pointeur ;
+décoration de texte : soulignement ;
+}
+
+/* ==================== FICHE JOUEUR ==================== */
+.player-detail-header {
+arrière-plan : var(--board);
+couleur : #f4efe6 ;
+marge intérieure : 1,8 rem ;
+bordure-radius: 4px;
+bordure : 2px solide var(--ink);
+text-align: centre;
+marge inférieure : 1,4 rem ;
+ombre portée : 4px 4px 0 var(--ink);
+}
+
+.player-detail-header h2 {
+police-family: 'Frances', serif;
+couleur : #fffdf8 ;
+justifier-contenu : centre ;
+bordure inférieure : aucune ;
+}
+
+.player-avatar {
+largeur : 76 px ;
+hauteur : 76px ;
+bordure-radius: 4px;
+arrière-plan : var(--ocre);
+couleur : var(--board);
+bordure : 2px solide #fffdf8 ;
+affichage : flexible en ligne ;
+aligner les éléments : centrer ;
+justifier-contenu : centre ;
+police-family: 'IBM Plex Mono', monospace;
+taille de police : 1,7rem ;
+police-weight: 700;
+marge inférieure : 0,8rem ;
+transformer : rotation(-2deg);
+}
+
+/* ==================== CAS DE STATISTIQUES ==================== */
+.stats-grid {
+affichage : grille ;
+grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+écart : 0,9rem ;
+marge inférieure : 1,4 rem ;
+}
+
+.stat-box {
+arrière-plan : var(--carte-papier);
+bordure : 1,5px solide var(--ink);
+bordure-radius: 4px;
+marge intérieure : 1rem ;
+text-align: centre;
+box-shadow: 3px 3px 0 var(--rule);
+}
+
+.stat-box .stat-value {
+police-family: 'IBM Plex Mono', monospace;
+taille de police : 1,7 rem ;
+police-weight: 700;
+couleur : var(--encre);
+}
+
+.stat-box .stat-label {
+police-family: 'IBM Plex Mono', monospace;
+taille de police : 0,68rem ;
+couleur : var(--encre-muted);
+marge supérieure : 0,25rem ;
+text-transform: uppercase;
+espacement des lettres : 0,06 em ;
+}
+
+/* ==================== PIED DE PAGE ==================== */
+.footer {
+text-align: centre;
+marge intérieure : 2rem 1rem ;
+marge supérieure : 1rem ;
+border-top : var en pointillés de 1,5 px (--rule );
+couleur : var(--encre-muted);
+police-family: 'IBM Plex Mono', monospace;
+taille de police : 0,76rem ;
+}
